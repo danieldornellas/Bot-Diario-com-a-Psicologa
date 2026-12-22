@@ -1,0 +1,31 @@
+# Segredos e variáveis de ambiente locais (NUNCA versionar)
+.env
+.env.*
+!.env.example
+
+# Históricos locais, backups e bancos de estado (VS Code Local History, SQLite, logs)
+.history/
+history/
+*.history
+*_history*
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+bot_state.*
+storage/
+*.log
+*.bak
+*.tmp
+
+# Pacotes de deploy temporários
+*.zip
+*.tar.gz
+*.tgz
+
+# Arquivos de sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
