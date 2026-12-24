@@ -228,7 +228,8 @@ curl -fsS "https://seudominio.com/journalbot/cron/dispatch?key=SEU_CRON_SECRET" 
 1. No seu repositório GitHub, vá em **Settings → Secrets and variables → Actions → New repository secret** e crie:
    - `WEBHOOK_BASE_URL` = `https://seudominio.com/journalbot`
    - `CRON_SECRET` = mesmo valor do seu `.env`
-2. Teste manualmente em **Actions → Telegram Diary Bot Cron → Run workflow**.
+2. Descomente o bloco `schedule:` em `.github/workflows/cron.yml` e faça commit.
+3. Teste manualmente em **Actions → Telegram Diary Bot Cron → Run workflow**.
 
 ---
 

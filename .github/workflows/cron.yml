@@ -1,9 +1,9 @@
 name: Telegram Diary Bot Cron
 
 on:
-  schedule:
-    # Executa a cada 15 minutos
-    - cron: '*/15 * * * *'
+  # Descomente o bloco abaixo caso opte por usar GitHub Actions em vez do Cron da hospedagem:
+  # schedule:
+  #   - cron: '*/15 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -16,8 +16,9 @@ jobs:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
           if [ -z "$WEBHOOK_BASE_URL" ] || [ -z "$CRON_SECRET" ]; then
-            echo "Erro: configure os secrets WEBHOOK_BASE_URL e CRON_SECRET no repositório."
-            exit 1
+            echo "Aviso: secrets WEBHOOK_BASE_URL e CRON_SECRET não configurados — disparo ignorado."
+            echo "Se você usa o Cron Job na hospedagem (ex: Hostinger hPanel), nenhuma ação é necessária."
+            exit 0
           fi
 
           BASE_URL="${WEBHOOK_BASE_URL%/}"
